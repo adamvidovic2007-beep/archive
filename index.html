@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUAL ARCHIVE // INDEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand">ARCHIVE // 2026</div>
+    <div class="meta">ZAGREB, HR — VISUAL DIARY</div>
+    <button id="theme-toggle" class="theme-btn">[DARK MODE]</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>VISUAL INDEX</h1>
+      <p>OSOBNI ARHIV KOLAŽA, MOODBOARDOVA I VIZUALNIH EKSPERIMENATA.</p>
+    </section>
+
+    <section class="archive-list">
+      <div class="list-header">
+        <span>REF.</span>
+        <span>NAZIV RADA</span>
+        <span>KATEGORIJA</span>
+        <span>DATUM</span>
+      </div>
+
+      <!-- RAD 001 (kopiraj ovaj <article> blok kad god dodaješ novi rad) -->
+      <article class="archive-item" data-img="radovi/swagujem.jpg" data-title="001 // SWAGUJEM">
+        <span class="col-ref">001</span>
+        <span class="col-title">SWAGUJEM</span>
+        <span class="col-cat">COLLAGE / STREETWEAR</span>
+        <span class="col-date">30.11.2026.</span>
+      </article>
+
+      <!-- PRIMJER ZA RAD 002 (odkomentiraj kad napraviš sljedeći)
+      <article class="archive-item" data-img="radovi/rad-002.jpg" data-title="002 // NAUSEA">
+        <span class="col-ref">002</span>
+        <span class="col-title">NAUSEA</span>
+        <span class="col-cat">POSTER / MONOCHROME</span>
+        <span class="col-date">02.12.2026.</span>
+      </article>
+      -->
+    </section>
+
+    <!-- Desni preview prozor na desktopu -->
+    <aside class="preview-box">
+      <div class="preview-label">PREVIEW // ODABERI RAD</div>
+      <div class="preview-frame">
+        <img id="preview-img" src="radovi/swagujem.jpg" alt="Pregled rada">
+      </div>
+    </aside>
+  </main>
+
+  <!-- Fullscreen prikaz kad klikneš na rad -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-bar">
+      <span id="lightbox-title">001 // SWAGUJEM</span>
+      <button id="close-lightbox" class="theme-btn">[ZATVORI X]</button>
+    </div>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Puni prikaz">
+    </div>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll('.archive-item');
+    const previewImg = document.getElementById('preview-img');
+    const previewLabel = document.querySelector('.preview-label');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const closeBtn = document.getElementById('close-lightbox');
+    const themeBtn = document.getElementById('theme-toggle');
+
+    // Promjena preview slike na hover i otvaranje na klik
+    items.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        const imgSrc = item.getAttribute('data-img');
+        const title = item.getAttribute('data-title');
+        previewImg.src = imgSrc;
+        previewLabel.textContent = title;
+      });
+
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.getAttribute('data-img');
+        lightboxTitle.textContent = item.getAttribute('data-title');
+        lightbox.classList.remove('hidden');
+      });
+    });
+
+    // Zatvaranje fullscreen prikaza
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+        lightbox.classList.add('hidden');
+      }
+    });
+
+    // Prebacivanje između "Papir" i "Dark" moda
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '[PAPER MODE]' : '[DARK MODE]';
+    });
+  </script>
+</body>
+</html>
